@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: usuário autenticado
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: tenant do usuário
+    function userTenantId() {
+      return request.auth.token.tenant_id;
+    }
+
+    // Helper: unidades do usuário
+    function userUnits() {
+      return request.auth.token.units;
+    }
+
+    // Helper: acesso à unidade
+    function hasUnitAccess(unitId) {
+      return isAuthenticated() && unitId in userUnits();
+    }
+
+    // Dashboard realtime por unidade
+    match /tenants/{tenantId}/units/{unitId}/dashboard/{docId} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId && hasUnitAccess(unitId);
+      allow write: if false; // Apenas Cloud Functions escrevem
+    }
+
+    // Alertas ativos por unidade
+    match /tenants/{tenantId}/units/{unitId}/alerts/{alertId} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId && hasUnitAccess(unitId);
+      allow write: if false;
+    }
+
+    // Presença no plantão
+    match /tenants/{tenantId}/units/{unitId}/presence/{userId} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId && hasUnitAccess(unitId);
+      allow write: if isAuthenticated() && userTenantId() == tenantId && request.auth.uid == userId;
+    }
+
+    // Solicitações de transferência (realtime notification)
+    match /tenants/{tenantId}/transfer_requests/{requestId} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId;
+      allow write: if false;
+    }
+
+    // Configurações públicas da unidade (tela de seleção — sem auth)
+    match /tenants/{tenantId}/units/{unitId}/public_config {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Bloqueio padrão
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

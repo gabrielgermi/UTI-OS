@@ -1,0 +1,70 @@
+{
+  "brand": {
+    "name": "UTI OS",
+    "primary": {
+      "light": "#0EA5E9",
+      "dark": "#38BDF8"
+    },
+    "secondary": {
+      "light": "#6366F1",
+      "dark": "#818CF8"
+    }
+  },
+  "semantic": {
+    "critical": {
+      "light": "#DC2626",
+      "dark": "#F87171"
+    },
+    "warning": {
+      "light": "#D97706",
+      "dark": "#FBBF24"
+    },
+    "success": {
+      "light": "#059669",
+      "dark": "#34D399"
+    },
+    "info": {
+      "light": "#0284C7",
+      "dark": "#38BDF8"
+    }
+  },
+  "background": {
+    "light": {
+      "primary": "#FFFFFF",
+      "secondary": "#F8FAFC",
+      "tertiary": "#F1F5F9",
+      "elevated": "#FFFFFF"
+    },
+    "dark": {
+      "primary": "#0F172A",
+      "secondary": "#1E293B",
+      "tertiary": "#334155",
+      "elevated": "#1E293B"
+    }
+  },
+  "text": {
+    "light": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "tertiary": "#94A3B8",
+      "inverse": "#FFFFFF"
+    },
+    "dark": {
+      "primary": "#F8FAFC",
+      "secondary": "#CBD5E1",
+      "tertiary": "#64748B",
+      "inverse": "#0F172A"
+    }
+  },
+  "border": {
+    "light": "#E2E8F0",
+    "dark": "#334155"
+  },
+  "unit": {
+    "uti-cardio": "#EF4444",
+    "uti-neuro": "#8B5CF6",
+    "uco-terreo": "#0EA5E9",
+    "uco-1-andar": "#06B6D4",
+    "clinica-enfermaria": "#10B981"
+  }
+}

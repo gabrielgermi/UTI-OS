@@ -1,0 +1,24 @@
+{
+  "name": "uti-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema Operacional Inteligente para Gestão de UTI — Enterprise SaaS",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@uti-os/web-admin",
+    "build:web": "npm run build --workspace=@uti-os/web-admin",
+    "build:functions": "npm run build --workspace=@uti-os/cloud-functions",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "node database/scripts/migrate.js",
+    "db:seed": "node database/scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "pg": "^8.11.0"
+  }
+}

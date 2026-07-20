@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userTenantId() {
+      return request.auth.token.tenant_id;
+    }
+
+    // Exames PDF — tenant/patients/{patientId}/exams/{fileName}
+    match /tenants/{tenantId}/patients/{patientId}/exams/{fileName} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId;
+      allow write: if isAuthenticated()
+                   && userTenantId() == tenantId
+                   && request.resource.size < 20 * 1024 * 1024
+                   && request.resource.contentType.matches('application/pdf.*');
+    }
+
+    // Fotos de curativos — tenant/patients/{patientId}/wounds/{fileName}
+    match /tenants/{tenantId}/patients/{patientId}/wounds/{fileName} {
+      allow read: if isAuthenticated() && userTenantId() == tenantId;
+      allow write: if isAuthenticated()
+                   && userTenantId() == tenantId
+                   && request.resource.size < 10 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
